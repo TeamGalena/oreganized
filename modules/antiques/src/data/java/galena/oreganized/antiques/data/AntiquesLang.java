@@ -25,7 +25,7 @@ public class AntiquesLang {
         addDisc(provider, AntiquesItems.MUSIC_DISC_RADIO, "Firch", "radio");
         autoTranslate(provider, AntiquesItems.SILVER_PLATTER);
 
-        autoTranslate(provider, AntiquesEntities.SILVER_PLATTER);
+        provider.addEntityType(AntiquesEntities.SILVER_PLATTER::value);
     }
 
 }

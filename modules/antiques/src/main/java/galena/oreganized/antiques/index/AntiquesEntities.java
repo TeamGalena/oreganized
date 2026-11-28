@@ -23,7 +23,7 @@ public class AntiquesEntities {
             "silver_platter",
             SilverPlatterEntity::new,
             MobCategory.MISC,
-            0.8F, 0.2F
+            0.8F, 0.4F
     );
 
     @SubscribeEvent
