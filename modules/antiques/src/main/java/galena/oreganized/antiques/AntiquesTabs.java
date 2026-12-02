@@ -20,6 +20,7 @@ public class AntiquesTabs {
 
         builder.add(CreativeModeTabs.FUNCTIONAL_BLOCKS, tab -> {
             tab.putAfter(Blocks.CHEST, AntiquesBlocks.ANTIQUES_PILE);
+            tab.putAfter(Items.ITEM_FRAME, AntiquesItems.SILVER_PLATTER);
         });
 
         builder.add(CreativeModeTabs.TOOLS_AND_UTILITIES, tab -> {

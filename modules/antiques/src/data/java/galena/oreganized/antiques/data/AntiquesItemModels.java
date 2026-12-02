@@ -18,6 +18,7 @@ public class AntiquesItemModels {
 
     private void generate(RegistrateItemModelProvider provider) {
         normalItem(provider, AntiquesItems.MUSIC_DISC_RADIO);
+        normalItem(provider, AntiquesItems.SILVER_PLATTER);
     }
 
 }
