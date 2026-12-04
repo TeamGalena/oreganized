@@ -37,8 +37,8 @@ public class ArmamentLang {
         provider.add(ArmamentTags.Entities.BOLT_RESISTANT, "Bolt Resistant");
         provider.add(ArmamentTags.Entities.BOLT_SUSCEPTIBLE, "Bolt Susceptible");
 
-        provider.addEntityType(ArmamentEntities.LEAD_BOLT::get);
-        provider.addEntityType(ArmamentEntities.SHRAPNEL_BOMB::get);
+        provider.addEntityType(ArmamentEntities.LEAD_BOLT::value);
+        provider.addEntityType(ArmamentEntities.SHRAPNEL_BOMB::value);
         provider.addEntityType(ArmamentEntities.SHRAPNEL_BOMB_MINECART, "Minecart with Shrapnel Bomb");
 
         addPainting(provider, ArmamentPaintingVariants.VINDICATING_BAD, "Vindicating Bad", "Xaidee");

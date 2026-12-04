@@ -151,6 +151,7 @@ public class AntiquesLoot {
         pool.add(lootTableItem(Items.COMPASS));
         pool.add(lootTableItem(Items.TRIPWIRE_HOOK));
         pool.add(lootTableItem(AntiquesItems.MUSIC_DISC_RADIO));
+        pool.add(lootTableItem(AntiquesItems.SILVER_PLATTER));
 
         return pool;
     }

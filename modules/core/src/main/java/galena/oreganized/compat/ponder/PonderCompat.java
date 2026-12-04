@@ -1,6 +1,7 @@
 package galena.oreganized.compat.ponder;
 
 import galena.oreganized.ModCompat;
+import galena.oreganized.config.CoreConfigs;
 import galena.oreganized.ponder.OPonderPlugin;
 
 import java.util.ServiceLoader;
@@ -25,7 +26,7 @@ public class PonderCompat {
 
     @SubscribeEvent
     private static void setup(FMLClientSetupEvent event) {
-        if (ModCompat.PONDER_LOADED) {
+        if (ModCompat.PONDER_LOADED && CoreConfigs.CLIENT.enablePonders.get()) {
             PonderCompat.register($ -> true);
         }
     }
