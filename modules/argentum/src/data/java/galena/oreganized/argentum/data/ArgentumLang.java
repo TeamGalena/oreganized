@@ -6,6 +6,7 @@ import com.tterrag.registrate.providers.RegistrateLangProvider;
 import galena.oreganized.argentum.ArgentumModule;
 import galena.oreganized.argentum.compat.jei.CreateCompat;
 import galena.oreganized.argentum.index.*;
+import galena.oreganized.argentum.world.item.MoondialItem;
 import galena.oreganized.data.ODatagen;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -74,6 +75,8 @@ public class ArgentumLang {
         provider.add(ArgentumTags.Entities.TARNISHABLE, "Can Tarnish");
 
         provider.add(CreateCompat.FAN_PROCESSING_LANG_KEY, "Bulk Tarnishing");
+
+        provider.add(MoondialItem.TOOLTIP_KEY, "Day %s");
     }
 
     private void addTarnished(LanguageProvider provider, TarnishedBlocks<?> blocks, String pristine) {

@@ -87,5 +87,6 @@
   "tag.item.c.storage_blocks.silver": "Silver Storage Blocks",
   "tag.item.oreganized.enchanted_book_like": "Enchanted Books",
   "tag.item.oreganized.no_anvil_enchant_cost": "Free Anvil Enchantables",
+  "tooltip.oreganized.day": "Day %s",
   "trim_material.oreganized.silver": "Silver material"
 }
