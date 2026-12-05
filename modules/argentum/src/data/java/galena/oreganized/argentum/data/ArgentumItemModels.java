@@ -7,6 +7,7 @@ import galena.oreganized.argentum.ArgentumModule;
 import galena.oreganized.argentum.index.ArgentumDataComponents;
 import galena.oreganized.argentum.index.ArgentumItems;
 import galena.oreganized.argentum.index.ArgentumSets;
+import galena.oreganized.argentum.world.item.MoondialItem;
 import galena.oreganized.argentum.world.item.SilverMirrorItem;
 import galena.oreganized.data.ODatagen;
 import net.neoforged.fml.common.Mod;
@@ -29,6 +30,7 @@ public class ArgentumItemModels {
         ArgentumSets.silverTools().forEach(it -> toolItem(provider, it));
 
         leveledDevice(provider, ArgentumItems.SILVER_MIRROR, SilverMirrorItem.FRAMES, ArgentumDataComponents.MIRROR_LEVEL.getId());
+        leveledDevice(provider, ArgentumItems.MOONDIAL, MoondialItem.FRAMES, MoondialItem.MOON_PHASE);
     }
 
 }

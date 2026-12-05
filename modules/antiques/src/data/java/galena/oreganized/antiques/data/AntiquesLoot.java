@@ -104,6 +104,7 @@ public class AntiquesLoot {
                         ArgentumItems.SILVER_NUGGET,
                         ArgentumItems.SCRIBE,
                         ArgentumItems.SILVER_MIRROR,
+                        ArgentumItems.MOONDIAL,
                         ArgentumBlocks.SILVER_DOORS.base()
                 ),
                 ArgentumSets.silverTools(),

@@ -39,6 +39,9 @@ public class ArgentumItems {
     public static final DeferredItem<Item> SILVER_MIRROR = ITEMS.createItem("silver_mirror",
             () -> new SilverMirrorItem(new Item.Properties().stacksTo(1)));
 
+    public static final DeferredItem<Item> MOONDIAL = ITEMS.createItem("moondial",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
     public static final Holder<ArmorMaterial> SILVER_MATERIAL = ARMOR_MATERIALS.create("silver", id ->
             new ArmorMaterial(
                     Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {

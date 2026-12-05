@@ -1,0 +1,53 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "oreganized:item/moondial_0",
+      "predicate": {
+        "oreganized:moon_phase": 0.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_1",
+      "predicate": {
+        "oreganized:moon_phase": 1.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_2",
+      "predicate": {
+        "oreganized:moon_phase": 2.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_3",
+      "predicate": {
+        "oreganized:moon_phase": 3.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_4",
+      "predicate": {
+        "oreganized:moon_phase": 4.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_5",
+      "predicate": {
+        "oreganized:moon_phase": 5.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_6",
+      "predicate": {
+        "oreganized:moon_phase": 6.0
+      }
+    },
+    {
+      "model": "oreganized:item/moondial_7",
+      "predicate": {
+        "oreganized:moon_phase": 7.0
+      }
+    }
+  ]
+}

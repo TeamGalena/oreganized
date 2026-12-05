@@ -24,6 +24,7 @@ public class ArgentumLang {
         autoTranslate(provider, ArgentumSets.silverArmor());
         autoTranslate(provider, ArgentumSets.silverTools());
         autoTranslate(provider, ArgentumItems.SILVER_MIRROR);
+        autoTranslate(provider, ArgentumItems.MOONDIAL);
         autoTranslate(provider, ArgentumItems.SCRIBE);
 
         autoTranslate(provider, ArgentumBlocks.SILVER_ORE);
