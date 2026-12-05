@@ -53,7 +53,7 @@ public class SilverPlatterRender extends ItemFrameRenderer<SilverPlatterEntity> 
     private void renderItem(SilverPlatterEntity entity, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         var stack = entity.getItem();
         if (stack.isEmpty()) return;
-        var rotation = entity.getRotation() % 4;
+        var rotation = entity.getRotation() % 8;
         poseStack.mulPose(Axis.ZP.rotationDegrees(rotation * 45));
         poseStack.translate(0.0F, 0.0F, 0.4175F);
         poseStack.scale(0.5F, 0.5F, 0.5F);
