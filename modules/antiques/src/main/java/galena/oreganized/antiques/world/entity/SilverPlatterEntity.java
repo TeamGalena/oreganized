@@ -12,13 +12,12 @@ public class SilverPlatterEntity extends ItemFrame {
 
     public SilverPlatterEntity(EntityType<? extends ItemFrame> entityType, Level level) {
         super(entityType, level);
-        setDirection(Direction.UP);
     }
 
-    public SilverPlatterEntity(EntityType<? extends ItemFrame> entityType, Level level, BlockPos pos) {
+    public SilverPlatterEntity(EntityType<? extends ItemFrame> entityType, Level level, BlockPos pos, Direction facing) {
         super(entityType, level);
         this.pos = pos;
-        setDirection(Direction.UP);
+        setDirection(facing);
     }
 
     @Override

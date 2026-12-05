@@ -2,6 +2,7 @@ package galena.oreganized.antiques.world.item;
 
 import galena.oreganized.antiques.index.AntiquesEntities;
 import galena.oreganized.antiques.world.entity.SilverPlatterEntity;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
@@ -18,9 +19,14 @@ public class SilverPlatterItem extends Item {
         var stack = context.getItemInHand();
         var level = context.getLevel();
         var player = context.getPlayer();
-        var pos = context.getClickedPos().relative(context.getClickedFace());
+        var facing = context.getClickedFace();
+        var pos = context.getClickedPos().relative(facing);
 
-        var entity = new SilverPlatterEntity(AntiquesEntities.SILVER_PLATTER.value(), level, pos);
+        if (facing == Direction.DOWN) {
+            return InteractionResult.FAIL;
+        }
+
+        var entity = new SilverPlatterEntity(AntiquesEntities.SILVER_PLATTER.value(), level, pos, facing);
 
         if (entity.survives()) {
             if (!level.isClientSide()) {
