@@ -22,6 +22,7 @@ public class AntiquesLang {
 
     private void generate(RegistrateLangProvider provider) {
         provider.addBlock(AntiquesBlocks.ANTIQUES_PILE, "Tarnished Antiques");
+        autoTranslate(provider, AntiquesBlocks.URN);
 
         addDisc(provider, AntiquesItems.MUSIC_DISC_RADIO, "Firch", "radio");
         autoTranslate(provider, AntiquesItems.SILVER_PLATTER);

@@ -57,6 +57,7 @@ public class AntiquesLoot {
 
     private void blocks(RegistrateBlockLootTables provider) {
         dropSelf(provider, AntiquesBlocks.ANTIQUES_PILE);
+        dropSelf(provider, AntiquesBlocks.URN);
     }
 
     private void gameplay(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
