@@ -1,12 +1,10 @@
 package galena.oreganized.antiques.world.block.entity;
 
 import galena.oreganized.antiques.index.AntiquesAttachmentTypes;
-
+import galena.oreganized.antiques.index.AntiquesTags;
 import java.util.Optional;
-
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.BlockPositionSource;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -37,13 +35,15 @@ public class UrnDeathListener implements GameEventListener {
     @Override
     public boolean handleGameEvent(ServerLevel level, Holder<GameEvent> event, GameEvent.Context context, Vec3 pos) {
         if (!GameEvent.ENTITY_DIE.is(event)) return false;
-        var entity = context.sourceEntity();
-        if (!(entity instanceof ServerPlayer player)) return false;
         if (!be.getBlockState().getValue(BlockStateProperties.OPEN)) return false;
+
+        var entity = context.sourceEntity();
+        if (entity == null) return false;
+        if (entity.getType().is(AntiquesTags.Entities.URN_BLACKLIST)) return false;
 
         level.setBlockAndUpdate(be.getBlockPos(), be.getBlockState().setValue(BlockStateProperties.OPEN, false));
 
-        player.setData(AntiquesAttachmentTypes.CONSUMED_BY_URN, Optional.of(be.getBlockPos()));
+        entity.setData(AntiquesAttachmentTypes.CONSUMED_BY_URN, Optional.of(be.getBlockPos()));
 
         return true;
     }
