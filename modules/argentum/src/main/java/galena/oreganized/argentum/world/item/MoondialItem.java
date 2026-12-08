@@ -26,7 +26,7 @@ public class MoondialItem {
             var user = event.getEntity();
             if (user == null) return;
             var level = event.getEntity().level();
-            var day = level.getGameTime() / TICKS_PER_DAY;
+            var day = level.getDayTime() / TICKS_PER_DAY;
             event.getToolTip().add(Component.translatable(TOOLTIP_KEY, day));
         }
     }
