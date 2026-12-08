@@ -19,6 +19,6 @@ public class AntiquesBlocks {
             () -> new AntiquesPileBlock(BlockBehaviour.Properties.of().sound(ArgentumSounds.SILVER).noOcclusion().strength(0.2F)));
 
     public static final DeferredBlock<Block> URN = BLOCKS.createBlock("urn",
-            () -> new UrnBlock(BlockBehaviour.Properties.of().sound(ArgentumSounds.SILVER).noOcclusion()));
+            () -> new UrnBlock(BlockBehaviour.Properties.of().sound(ArgentumSounds.SILVER).noOcclusion().strength(0.5F)));
 
 }

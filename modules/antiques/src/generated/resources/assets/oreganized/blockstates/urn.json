@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "open=false": {
+      "model": "oreganized:block/urn_closed"
+    },
+    "open=true": {
       "model": "oreganized:block/urn"
     }
   }

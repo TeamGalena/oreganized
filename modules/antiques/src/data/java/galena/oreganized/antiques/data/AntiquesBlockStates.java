@@ -7,6 +7,7 @@ import static net.neoforged.neoforge.client.model.generators.ModelProvider.ITEM_
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import galena.oreganized.antiques.AntiquesModule;
 import galena.oreganized.antiques.index.AntiquesBlocks;
+import galena.oreganized.antiques.world.item.UrnItem;
 import galena.oreganized.data.ODatagen;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -54,16 +55,24 @@ public class AntiquesBlockStates {
     private void urn(RegistrateBlockstateProvider provider, DeferredBlock<Block> block) {
         var texture = provider.blockTexture(block.value());
 
-        var builder = provider.getMultipartBuilder(block.value());
+        var open = provider.models().getExistingFile(texture);
+        var closed = provider.models().getExistingFile(texture.withSuffix("_closed"));
 
-        builder.part()
-                .modelFile(provider.models().getExistingFile(texture))
-                .addModel();
+        provider.getVariantBuilder(block.value()).forAllStatesExcept(state -> {
+            var model = state.getValue(BlockStateProperties.OPEN)
+                    ? open
+                    : closed;
 
-        builder.part()
-                .modelFile(provider.models().getExistingFile(texture.withSuffix("_lid")))
-                .addModel()
-                .condition(BlockStateProperties.OPEN, false);
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .build();
+        }, BlockStateProperties.WATERLOGGED);
+
+        provider.itemModels()
+                .simpleBlockItem(block.value())
+                .override()
+                .predicate(UrnItem.CLOSED_KEY, 1)
+                .model(closed);
     }
 
 }
