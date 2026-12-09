@@ -86,13 +86,13 @@ public final class ElectrumArmorModel {
 
         root.addOrReplaceChild("left_arm", CubeListBuilder.create()
                         .texOffs(40, 16)
-                        .addBox(-2.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.6F)),
+                        .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.6F)),
                 PartPose.ZERO
         );
 
         root.addOrReplaceChild("right_arm", CubeListBuilder.create()
                         .texOffs(40, 16).mirror()
-                        .addBox(-2.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.6F)).mirror(false),
+                        .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.6F)).mirror(false),
                 PartPose.ZERO
         );
 
