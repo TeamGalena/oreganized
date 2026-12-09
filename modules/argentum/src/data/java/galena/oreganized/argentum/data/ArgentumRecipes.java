@@ -76,6 +76,16 @@ public class ArgentumRecipes {
                 .unlockedBy("has_silver_ingot", has(ArgentumTags.Items.INGOTS_SILVER))
                 .save(output);
 
+        shaped(RecipeCategory.TOOLS, ArgentumItems.MOONDIAL)
+                .define('R', Items.REDSTONE)
+                .define('S', ArgentumTags.Items.INGOTS_SILVER)
+                .pattern(" S ")
+                .pattern("SRS")
+                .pattern(" S ")
+                .unlockedBy("has_silver", has(ArgentumTags.Items.INGOTS_SILVER))
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .save(output);
+
         scribeConversionAndCutting(output, Blocks.ICE, ArgentumBlocks.GROOVED_ICE.value());
         scribeConversionAndCutting(output, Blocks.PACKED_ICE, ArgentumBlocks.GROOVED_PACKED_ICE.value());
         scribeConversionAndCutting(output, Blocks.BLUE_ICE, ArgentumBlocks.GROOVED_BLUE_ICE.value());

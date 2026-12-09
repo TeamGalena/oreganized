@@ -45,6 +45,7 @@
   "block.oreganized.tarnished_silver_lattice": "ǝɔıʇʇɐꞀ ɹǝʌןıS pǝɥsıuɹɐ⟘",
   "block.oreganized.tarnished_silver_pillar": "ɹɐןןıԀ ɹǝʌןıS pǝɥsıuɹɐ⟘",
   "block.oreganized.tarnished_silver_trapdoor": "ɹoopdɐɹ⟘ ɹǝʌןıS pǝɥsıuɹɐ⟘",
+  "item.oreganized.moondial": "ןɐıpuooW",
   "item.oreganized.raw_silver": "ɹǝʌןıS ʍɐᴚ",
   "item.oreganized.scribe": "ǝqıɹɔS",
   "item.oreganized.silver_axe": "ǝxⱯ ɹǝʌןıS",
@@ -86,5 +87,6 @@
   "tag.item.c.storage_blocks.silver": "sʞɔoןᗺ ǝbɐɹoʇS ɹǝʌןıS",
   "tag.item.oreganized.enchanted_book_like": "sʞooᗺ pǝʇuɐɥɔuƎ",
   "tag.item.oreganized.no_anvil_enchant_cost": "sǝןqɐʇuɐɥɔuƎ ןıʌuⱯ ǝǝɹℲ",
+  "tooltip.oreganized.day": "%s ʎɐᗡ",
   "trim_material.oreganized.silver": "ןɐıɹǝʇɐɯ ɹǝʌןıS"
 }

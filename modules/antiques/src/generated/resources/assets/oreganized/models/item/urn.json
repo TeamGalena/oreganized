@@ -1,0 +1,11 @@
+{
+  "parent": "oreganized:block/urn",
+  "overrides": [
+    {
+      "model": "oreganized:block/urn_closed",
+      "predicate": {
+        "oreganized:closed": 1.0
+      }
+    }
+  ]
+}

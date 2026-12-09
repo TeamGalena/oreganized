@@ -9,6 +9,7 @@ import galena.oreganized.antiques.AntiquesModule;
 import galena.oreganized.antiques.index.AntiquesBlocks;
 import galena.oreganized.antiques.index.AntiquesEntities;
 import galena.oreganized.antiques.index.AntiquesItems;
+import galena.oreganized.antiques.index.AntiquesTags;
 import galena.oreganized.data.ODatagen;
 import net.neoforged.fml.common.Mod;
 
@@ -21,11 +22,14 @@ public class AntiquesLang {
 
     private void generate(RegistrateLangProvider provider) {
         provider.addBlock(AntiquesBlocks.ANTIQUES_PILE, "Tarnished Antiques");
+        autoTranslate(provider, AntiquesBlocks.URN);
 
         addDisc(provider, AntiquesItems.MUSIC_DISC_RADIO, "Firch", "radio");
         autoTranslate(provider, AntiquesItems.SILVER_PLATTER);
 
         provider.addEntityType(AntiquesEntities.SILVER_PLATTER::value);
+
+        provider.add(AntiquesTags.Items.PRESSURE_PLATES, "Pressure Plates");
     }
 
 }

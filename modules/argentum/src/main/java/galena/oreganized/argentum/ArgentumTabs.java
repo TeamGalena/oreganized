@@ -45,6 +45,7 @@ public class ArgentumTabs {
         builder.add(CreativeModeTabs.TOOLS_AND_UTILITIES, tab -> {
             tab.putBefore(Items.DIAMOND_SHOVEL, ArgentumItems.SILVER_SHOVEL, ArgentumItems.SILVER_PICKAXE, ArgentumItems.SILVER_AXE, ArgentumItems.SILVER_HOE);
             tab.putBefore(Items.SPYGLASS, ArgentumItems.SILVER_MIRROR);
+            tab.putBefore(Items.CLOCK, ArgentumItems.MOONDIAL);
             tab.putAfter(Items.SHEARS, ArgentumItems.SCRIBE);
         });
 

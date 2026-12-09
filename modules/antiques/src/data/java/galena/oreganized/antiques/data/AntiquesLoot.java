@@ -8,6 +8,7 @@ import static net.minecraft.world.level.storage.loot.entries.LootItem.lootTableI
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import galena.oreganized.antiques.AntiquesModule;
 import galena.oreganized.antiques.index.AntiquesBlocks;
+import galena.oreganized.antiques.index.AntiquesDataComponents;
 import galena.oreganized.antiques.index.AntiquesItems;
 import galena.oreganized.antiques.world.block.AntiquesPileBlock;
 import galena.oreganized.argentum.ArgentumModule;
@@ -34,6 +35,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
@@ -57,6 +60,15 @@ public class AntiquesLoot {
 
     private void blocks(RegistrateBlockLootTables provider) {
         dropSelf(provider, AntiquesBlocks.ANTIQUES_PILE);
+        provider.add(AntiquesBlocks.URN.value(), lootTable()
+                .withPool(lootPool()
+                        .add(LootItem.lootTableItem(AntiquesBlocks.URN.value())
+                                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                        .include(AntiquesDataComponents.URN_CONTENTS.value())
+                                )
+                        )
+                )
+        );
     }
 
     private void gameplay(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
@@ -104,6 +116,7 @@ public class AntiquesLoot {
                         ArgentumItems.SILVER_NUGGET,
                         ArgentumItems.SCRIBE,
                         ArgentumItems.SILVER_MIRROR,
+                        ArgentumItems.MOONDIAL,
                         ArgentumBlocks.SILVER_DOORS.base()
                 ),
                 ArgentumSets.silverTools(),
