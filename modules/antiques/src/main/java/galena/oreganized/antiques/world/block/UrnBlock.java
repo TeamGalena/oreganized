@@ -4,15 +4,19 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 import galena.oreganized.antiques.index.AntiquesDataComponents;
 import galena.oreganized.antiques.index.AntiquesSounds;
+import galena.oreganized.antiques.world.block.entity.EmptyContainer;
 import galena.oreganized.antiques.world.block.entity.UrnBlockEntity;
 import galena.oreganized.antiques.world.block.entity.UrnContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.WorldlyContainerHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -23,7 +27,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class UrnBlock extends Block implements EntityBlock {
+public class UrnBlock extends Block implements EntityBlock, WorldlyContainerHolder {
 
     private static final VoxelShape OPEN_SHAPE = Shapes.or(
             Block.box(1.0F, 6.0F, 1.0F, 15.0F, 14.0F, 15.0F),
@@ -66,11 +70,20 @@ public class UrnBlock extends Block implements EntityBlock {
         var be = level.getBlockEntity(pos);
         if (!(be instanceof UrnBlockEntity urn)) return InteractionResult.FAIL;
 
-        level.setBlockAndUpdate(pos, state.setValue(OPEN, true));
-        level.playSound(null, pos, AntiquesSounds.URN.getPlaceSound(), SoundSource.BLOCKS, 1F, 0.5F);
+        open(level, pos, state);
         urn.dropContents();
 
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    public static void seal(Level level, BlockPos pos, BlockState state) {
+        level.setBlockAndUpdate(pos, state.setValue(OPEN, false));
+        level.playSound(null, pos, AntiquesSounds.URN.getPlaceSound(), SoundSource.BLOCKS, 1F, 0.5F);
+    }
+
+    public static void open(Level level, BlockPos pos, BlockState state) {
+        level.setBlockAndUpdate(pos, state.setValue(OPEN, true));
+        level.playSound(null, pos, AntiquesSounds.URN.getPlaceSound(), SoundSource.BLOCKS, 1F, 0.5F);
     }
 
     @Override
@@ -78,5 +91,12 @@ public class UrnBlock extends Block implements EntityBlock {
         var stack = context.getItemInHand();
         var contents = stack.getOrDefault(AntiquesDataComponents.URN_CONTENTS, UrnContents.EMPTY);
         return defaultBlockState().setValue(OPEN, contents.equals(UrnContents.EMPTY));
+    }
+
+    @Override
+    public WorldlyContainer getContainer(BlockState state, LevelAccessor level, BlockPos pos) {
+        var be = level.getBlockEntity(pos);
+        if (be instanceof UrnBlockEntity urn) return urn.getContainer();
+        return EmptyContainer.INSTANCE;
     }
 }

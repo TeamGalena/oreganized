@@ -3,13 +3,17 @@ package galena.oreganized.antiques.world.block.entity;
 import galena.oreganized.antiques.index.AntiquesAttachmentTypes;
 import galena.oreganized.antiques.index.AntiquesBlockEntities;
 import galena.oreganized.antiques.index.AntiquesDataComponents;
+
 import java.util.Optional;
+import java.util.function.UnaryOperator;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -29,6 +33,7 @@ public class UrnBlockEntity extends BlockEntity implements GameEventListener.Pro
 
     private final UrnDeathListener listener = new UrnDeathListener(this);
     private UrnContents contents = UrnContents.EMPTY;
+    private final WorldlyContainer container = new UrnContainer(this);
 
     public UrnBlockEntity(BlockPos pos, BlockState state) {
         super(AntiquesBlockEntities.URN.value(), pos, state);
@@ -97,7 +102,7 @@ public class UrnBlockEntity extends BlockEntity implements GameEventListener.Pro
     @SubscribeEvent(priority = EventPriority.LOWEST)
     private static void onExperienceDrops(LivingExperienceDropEvent event) {
         consumedBy(event.getEntity()).ifPresent(urn -> {
-            urn.contents = urn.contents.withExperience(event.getDroppedExperience());
+            urn.modifyContents(it -> it.withExperience(event.getDroppedExperience()));
             event.setCanceled(true);
         });
     }
@@ -105,13 +110,26 @@ public class UrnBlockEntity extends BlockEntity implements GameEventListener.Pro
     @SubscribeEvent(priority = EventPriority.LOWEST)
     private static void onItemDrops(LivingDropsEvent event) {
         consumedBy(event.getEntity()).ifPresent(urn -> {
-            urn.contents = urn.contents.withItems(
+            urn.modifyContents(it -> it.withItems(
                     event.getDrops()
                             .stream()
                             .map(ItemEntity::getItem)
-            );
+            ));
             event.setCanceled(true);
         });
+    }
+
+    public WorldlyContainer getContainer() {
+        return container;
+    }
+
+    public UrnContents getContents() {
+        return contents;
+    }
+
+    void modifyContents(UnaryOperator<UrnContents> operator) {
+        this.contents = operator.apply(contents);
+        setChanged();
     }
 
 }

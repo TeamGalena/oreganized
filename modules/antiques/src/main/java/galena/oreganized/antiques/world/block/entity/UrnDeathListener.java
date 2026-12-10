@@ -1,14 +1,11 @@
 package galena.oreganized.antiques.world.block.entity;
 
 import galena.oreganized.antiques.index.AntiquesAttachmentTypes;
-import galena.oreganized.antiques.index.AntiquesSounds;
 import galena.oreganized.antiques.index.AntiquesTags;
-
+import galena.oreganized.antiques.world.block.UrnBlock;
 import java.util.Optional;
-
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.BlockPositionSource;
@@ -48,8 +45,7 @@ public class UrnDeathListener implements GameEventListener {
 
         if (entity.getData(AntiquesAttachmentTypes.CONSUMED_BY_URN).isPresent()) return false;
 
-        level.setBlockAndUpdate(be.getBlockPos(), be.getBlockState().setValue(BlockStateProperties.OPEN, false));
-        level.playSound(null, be.getBlockPos(), AntiquesSounds.URN.getPlaceSound(), SoundSource.BLOCKS, 1F, 0.5F);
+        UrnBlock.seal(level, be.getBlockPos(), be.getBlockState());
 
         entity.setData(AntiquesAttachmentTypes.CONSUMED_BY_URN, Optional.of(be.getBlockPos()));
 
