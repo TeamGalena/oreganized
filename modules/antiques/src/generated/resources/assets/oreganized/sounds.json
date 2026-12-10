@@ -1,4 +1,48 @@
 {
+  "block.urn.break": {
+    "sounds": [
+      "oreganized:block/urn_break_1",
+      "oreganized:block/urn_break_2",
+      "oreganized:block/urn_break_3",
+      "oreganized:block/urn_break_4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.urn.fall": {
+    "sounds": [
+      "oreganized:block/urn_step_1",
+      "oreganized:block/urn_step_2",
+      "oreganized:block/urn_step_3",
+      "oreganized:block/urn_step_4"
+    ]
+  },
+  "block.urn.footsteps": {
+    "sounds": [
+      "oreganized:block/urn_step_1",
+      "oreganized:block/urn_step_2",
+      "oreganized:block/urn_step_3",
+      "oreganized:block/urn_step_4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.urn.hit": {
+    "sounds": [
+      "oreganized:block/urn_step_1",
+      "oreganized:block/urn_step_2",
+      "oreganized:block/urn_step_3",
+      "oreganized:block/urn_step_4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.urn.place": {
+    "sounds": [
+      "oreganized:block/urn_place_1",
+      "oreganized:block/urn_place_2",
+      "oreganized:block/urn_place_3",
+      "oreganized:block/urn_place_4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
   "music.disc.radio": {
     "sounds": [
       {
