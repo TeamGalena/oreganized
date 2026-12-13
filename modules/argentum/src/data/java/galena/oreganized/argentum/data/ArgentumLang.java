@@ -48,7 +48,7 @@ public class ArgentumLang {
         autoTranslate(provider, ArgentumBlocks.GROOVED_PACKED_ICE);
         autoTranslate(provider, ArgentumBlocks.GROOVED_BLUE_ICE);
 
-        provider.add("trim_material.oreganized.silver", "Silver material");
+        provider.add("trim_material.oreganized.silver", "Silver Material");
 
         addSubtitle(provider, "block", "tarnish", "Something tarnishes");
         addSubtitle(provider, "block", "polish", "Polishing");

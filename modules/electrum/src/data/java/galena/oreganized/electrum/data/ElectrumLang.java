@@ -31,7 +31,7 @@ public class ElectrumLang {
         provider.addItem(ElectrumItems.SPEEDOMETER, "Speedometer");
         provider.add("tooltip.oreganized.speed", "Speed: %s");
 
-        provider.add("trim_material.oreganized.electrum", "Electrum material");
+        provider.add("trim_material.oreganized.electrum", "Electrum Material");
         provider.add("upgrade.oreganized.electrum_upgrade", "Electrum Upgrade");
         provider.addItem(ElectrumItems.ELECTRUM_UPGRADE_SMITHING_TEMPLATE, "Smithing Template");
         provider.add("item.oreganized.smithing_template.electrum_upgrade.applies_to", "Diamond Equipment");
