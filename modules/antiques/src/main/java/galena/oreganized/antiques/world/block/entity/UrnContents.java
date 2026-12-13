@@ -35,7 +35,7 @@ public record UrnContents(
     }
 
     public UrnContents withItems(Stream<ItemStack> items) {
-        return new UrnContents(items.toList(), experience);
+        return new UrnContents(items.filter(it -> !it.isEmpty()).toList(), experience);
     }
 
 }

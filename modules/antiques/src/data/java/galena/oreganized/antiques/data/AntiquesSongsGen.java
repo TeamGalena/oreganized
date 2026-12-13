@@ -1,5 +1,6 @@
 package galena.oreganized.antiques.data;
 
+import static galena.oreganized.data.extensions.OSoundExtensions.blockSound;
 import static net.neoforged.neoforge.common.data.SoundDefinition.Sound.sound;
 import static net.neoforged.neoforge.common.data.SoundDefinition.definition;
 
@@ -33,6 +34,12 @@ public class AntiquesSongsGen {
                 sound(OConstants.modLoc("music/disc/radio"), SoundDefinition.SoundType.SOUND)
                         .stream()
         ));
+
+        blockSound(provider, AntiquesSounds.URN.getBreakSound(), OConstants.modLoc("urn_break"), 4);
+        blockSound(provider, AntiquesSounds.URN.getHitSound(), OConstants.modLoc("urn_step"), 4);
+        blockSound(provider, AntiquesSounds.URN.getStepSound(), OConstants.modLoc("urn_step"), 4);
+        blockSound(provider, AntiquesSounds.URN.getFallSound(), OConstants.modLoc("urn_step"), 4, false);
+        blockSound(provider, AntiquesSounds.URN.getPlaceSound(), OConstants.modLoc("urn_place"), 4);
     }
 
 }
