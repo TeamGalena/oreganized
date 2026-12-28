@@ -50,9 +50,11 @@ public class ModdedArmorModel<T extends LivingEntity> extends HumanoidArmorModel
             leftArm.render(poseStack, buffer, packedLight, packedOverlay);
             body.render(poseStack, buffer, packedLight, packedOverlay);
         } else if (slot == EquipmentSlot.LEGS) {
+            waist.copyFrom(body);
             if (young) {
                 leftLeg.setPos(2.0F, 36.0F, 0.0F);
                 rightLeg.setPos(-2.0F, 36.0F, 0.0F);
+                waist.setPos(0.0F, 24.0F, 0.0F);
             }
             rightLeg.render(poseStack, buffer, packedLight, packedOverlay);
             leftLeg.render(poseStack, buffer, packedLight, packedOverlay);
