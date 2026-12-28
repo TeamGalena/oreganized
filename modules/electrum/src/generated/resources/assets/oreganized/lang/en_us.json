@@ -32,6 +32,6 @@
   "tag.item.c.storage_blocks.electrum": "Electrum Storage Blocks",
   "tag.item.oreganized.has_kinetic_damage": "Has Kinetic Damage",
   "tooltip.oreganized.speed": "Speed: %s",
-  "trim_material.oreganized.electrum": "Electrum material",
+  "trim_material.oreganized.electrum": "Electrum Material",
   "upgrade.oreganized.electrum_upgrade": "Electrum Upgrade"
 }

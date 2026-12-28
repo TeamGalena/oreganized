@@ -64,7 +64,7 @@ public class PlumbumLang {
         addPotion(provider, PlumbumPotions.STUNNING, "Brain Damage");
         addPotion(provider, PlumbumPotions.LONG_STUNNING, "Brain Damage");
 
-        provider.add("trim_material.oreganized.lead", "Lead material");
+        provider.add("trim_material.oreganized.lead", "Lead Material");
 
         provider.add("effect.oreganized.stunning.description", "Paralyzes the victim periodically with random intervals");
 
